@@ -599,25 +599,25 @@ function executeCheck(args) {
     const stationFullName = getGreekName(stationCode);
     
     if (!/^[0-9A-F]{6}$/.test(hexColor1)) {
-        addOutput(`Invalid hex color 1: "${hexColor1}"`, 'error');
+        addOutput(`Invalid hex 1: "${hexColor1}"`, 'error');
         return;
     }
     if (!/^[0-9A-F]{6}$/.test(hexColor2)) {
-        addOutput(`Invalid hex color 2: "${hexColor2}"`, 'error');
+        addOutput(`Invalid hex 2: "${hexColor2}"`, 'error');
         return;
     }
     
     const validRankChars = ['0','1','2','3','4','5','6','7','8','9','a','b','c','d','e'];
     for (let i = 0; i < rankCode.length; i++) {
         if (!validRankChars.includes(rankCode[i].toLowerCase())) {
-            addOutput(`Invalid rank character: "${rankCode[i]}" (must be 0-9 or a-e)`, 'error');
+            addOutput(`Invalid rank symbol: "${rankCode[i]}"`, 'error');
             return;
         }
     }
     
     for (let i = 0; i < serialCode.length; i++) {
         if (!validRankChars.includes(serialCode[i].toLowerCase())) {
-            addOutput(`Invalid serial character: "${serialCode[i]}" (must be 0-9 or a-e)`, 'error');
+            addOutput(`Invalid serial symbol: "${serialCode[i]}"`, 'error');
             return;
         }
     }
